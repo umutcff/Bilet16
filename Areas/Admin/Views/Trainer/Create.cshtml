@@ -1,0 +1,50 @@
+﻿
+@model TrainerCreateVM
+
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Create Trainer</h5>
+                </div>
+
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label asp-for="Name"></label>
+                            <input asp-for="Name" type="text" class="form-control" placeholder="Enter name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description"></label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter description"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImagePath"></label>
+                            <input asp-for="ImagePath" type="text" class="form-control" placeholder="Enter name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PositionId">Position</label>
+                            <select asp-for="PositionId" class="form-select" asp-items="@ViewBag.Positions">
+                                <option selected disabled>Select position</option>
+                                <!-- option-lar burda olacaq -->
+                            </select>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="submit" class="btn btn-success">
+                                Save
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
